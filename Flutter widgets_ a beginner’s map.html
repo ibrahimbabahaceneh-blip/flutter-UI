@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flutter widgets: a beginner’s map</title>
+<meta name="claude:search" content="A beginner’s guide to Flutter screen-building widgets with plain-language explanations, HTML comparisons and short code snippets. Covers how a screen is structured (MaterialApp, Scaffold, AppBar, body), layout widgets, text, buttons, lists and common mistakes. Works as a Flutter widget cheat sheet. Light and dark themes.">
+<style>
+:root{--bg:#f5f8fb;--fg:#13273b;--mute:#52667a;--line:#d3dde7;--acc:#0b63ae;--code:#e8eff6;--hl:#fff1bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1621;--fg:#e4ecf4;--mute:#9db0c3;--line:#26364a;--acc:#6cc3ff;--code:#16222f;--hl:#4a3f12}}
+:root[data-theme="dark"]{--bg:#0e1621;--fg:#e4ecf4;--mute:#9db0c3;--line:#26364a;--acc:#6cc3ff;--code:#16222f;--hl:#4a3f12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 18px 56px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3.1rem);margin:44px 0 10px}
+h2{font-size:1.65rem;margin:52px 0 6px;padding-top:14px;border-top:2px solid var(--fg)}
+h3{font-size:1.05rem;margin:0}
+p{margin:8px 0;max-width:68ch}
+.lead{font-size:1.1rem;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+nav a{color:var(--acc);border:1px solid var(--line);border-radius:99px;padding:3px 12px;text-decoration:none}
+nav a:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre{margin:8px 0 0;background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5}
+pre code{background:none;padding:0}
+.w{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 22px;padding:16px 0;border-top:1px solid var(--line)}
+.w .n small{display:block;color:var(--mute);font-size:.85rem;line-height:1.4;margin-top:4px}
+@media(max-width:640px){.w{grid-template-columns:minmax(0,1fr)}}
+.nest{border:2px solid var(--fg);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.nest .nest{border:1.5px solid var(--acc);margin-left:10px}
+.nest .nest .nest{border:1px dashed var(--mute)}
+.nest b{color:var(--acc)}
+.hl{background:var(--hl);padding:0 4px;border-radius:3px}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.bad li{margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Flutter widgets: a beginner’s map</h1>
+<p class="lead">Everything you see on a Flutter screen is built from small blocks called <b>widgets</b>. This page shows how the blocks fit together, then lists the ones you’ll use most, each with its closest HTML idea.</p>
+<nav><a href="#how">How to read it</a><a href="#structure">Screen structure</a><a href="#layout">Layout</a><a href="#show">Showing things</a><a href="#touch">Buttons and lists</a><a href="#values">Values</a><a href="#mistakes">Mistakes</a></nav>
+
+<h2 id="how">How to read Flutter code</h2>
+<p>In HTML you set padding or centering as <em>settings on a parent</em>. In Flutter, padding and centering are <em>widgets too</em>, and you wrap them around the thing you want to move.</p>
+<table>
+<tr><td><code>child:</code></td><td>holds <b>one</b> widget.</td></tr>
+<tr><td><code>children: [ ]</code></td><td>holds a <b>list</b> of widgets, separated by commas.</td></tr>
+<tr><td><code>body:</code> <code>padding:</code></td><td>a lowercase word followed by a colon is the <b>name of a setting or slot</b>, not a widget.</td></tr>
+<tr><td><code>Text(...)</code></td><td>a capitalised name with brackets is usually a widget. Not always: see <a href="#values">Values</a>.</td></tr>
+</table>
+
+<h2 id="structure">How a screen is structured</h2>
+<p>A screen is a tree of widgets nested inside each other, like the starter app. Read it from the outside in:</p>
+<div class="nest"><b>MaterialApp</b> — the whole app: colours and the first screen
+ <div class="nest"><b>Scaffold</b> — one screen, with named slots
+  <div class="nest"><b>appBar:</b> AppBar → Text (the title)</div>
+  <div class="nest"><b>body:</b> Center
+   <div class="nest">Column
+    <div class="nest">Text (a label)</div>
+    <div class="nest">Text (the number)</div>
+   </div>
+  </div>
+  <div class="nest"><b>floatingActionButton:</b> FloatingActionButton → Icon</div>
+ </div>
+</div>
+<p><b>Scaffold’s slots</b> and their HTML cousins:</p>
+<table>
+<tr><td><code>appBar:</code></td><td>top bar, like <code>&lt;header&gt;</code></td></tr>
+<tr><td><code>body:</code></td><td>main content, like <code>&lt;main&gt;</code> (not the HTML <code>&lt;body&gt;</code>)</td></tr>
+<tr><td><code>bottomNavigationBar:</code></td><td>bottom bar, like <code>&lt;footer&gt;</code></td></tr>
+<tr><td><code>floatingActionButton:</code></td><td>a round button fixed in the corner</td></tr>
+<tr><td><code>drawer:</code></td><td>a side menu that slides in</td></tr>
+</table>
+<p><b>How Flutter draws it:</b> it starts at the top widget. Each widget either draws something (<code>Text</code>) or decides where its children go (<code>Column</code>). You never edit the screen directly. You change your data, call <code>setState</code>, and Flutter builds the screen again from the new data.</p>
+
+<h2 id="app">The top of the app</h2>
+<div class="w"><div class="n"><h3>MaterialApp</h3><small>like &lt;html&gt;</small></div><div><p>Used once. Sets the colour theme and which screen opens first.</p><pre><code>MaterialApp(
+  theme: ThemeData(
+    colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal)),
+  home: MyHomePage(),
+)</code></pre></div></div>
+<div class="w"><div class="n"><h3>Scaffold</h3><small>like a page with header, main and footer pre-placed</small></div><div><p>The frame of one screen. Each screen has its own.</p><pre><code>Scaffold(
+  appBar: AppBar(title: Text('My Music')),
+  body: Center(child: Text('Hello')),
+  floatingActionButton: FloatingActionButton(
+    onPressed: () {},   // does nothing yet
+    child: Icon(Icons.add)),
+)</code></pre></div></div>
+<div class="w"><div class="n"><h3>AppBar</h3><small>like &lt;header&gt;</small></div><div><p>The top bar. <code>actions:</code> is a list of buttons on its right side.</p><pre><code>AppBar(
+  title: Text('Library'),
+  actions: [IconButton(onPressed: () {}, icon: Icon(Icons.search))],
+)</code></pre></div></div>
+
+<h2 id="layout">Layout widgets</h2>
+<div class="w"><div class="n"><h3>Column</h3><small>flex, direction column</small></div><div><p>Stacks children top to bottom.</p><pre><code>Column(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [Text('A'), Text('B')],
+)</code></pre></div></div>
+<div class="w"><div class="n"><h3>Row</h3><small>flex, direction row</small></div><div><p>Same as Column, but side by side. Long text in a Row must be wrapped in <code>Expanded</code>.</p><pre><code>Row(children: [Icon(Icons.music_note), Text('Song')])</code></pre></div></div>
+<div class="w"><div class="n"><h3>Center</h3><small>justify and align center</small></div><div><p>Puts its one child in the middle.</p><pre><code>Center(child: Text('Hi'))</code></pre></div></div>
+<div class="w"><div class="n"><h3>Padding</h3><small>padding on a div</small></div><div><p>Adds space around its one child.</p><pre><code>Padding(
+  padding: EdgeInsets.all(16),
+  child: Text('Hi'),
+)</code></pre></div></div>
+<div class="w"><div class="n"><h3>SizedBox</h3><small>an empty div with a size</small></div><div><p>A gap or a fixed size.</p><pre><code>SizedBox(height: 20)            // gap
+SizedBox(width: 100, height: 100, child: Text('x'))</code></pre></div></div>
+<div class="w"><div class="n"><h3>Container</h3><small>a div</small></div><div><p>A box with size, colour, rounded corners. When you use <code>decoration</code>, the colour goes inside it.</p><pre><code>Container(
+  width: 100, height: 100,
+  decoration: BoxDecoration(
+    color: Colors.teal,
+    borderRadius: BorderRadius.circular(12)),
+)</code></pre></div></div>
+<div class="w"><div class="n"><h3>Expanded</h3><small>flex-grow: 1</small></div><div><p>Inside a Row or Column, takes the space that’s left.</p><pre><code>Row(children: [
+  Expanded(child: Text('A very long song title')),
+  Icon(Icons.more_vert),
+])</code></pre></div></div>
+<div class="w"><div class="n"><h3>Stack</h3><small>position: relative with absolute children</small></div><div><p>Layers children. The first is at the bottom. <code>Positioned</code> pins a child to an edge, and works only directly inside a Stack.</p><pre><code>Stack(children: [
+  Container(width: 200, height: 200, color: Colors.teal),
+  Positioned(right: 8, bottom: 8, child: Icon(Icons.play_arrow)),
+])</code></pre></div></div>
+
+<h2 id="show">Widgets that show things</h2>
+<div class="w"><div class="n"><h3>Text</h3><small>&lt;p&gt;</small></div><div><pre><code>Text('Hello',
+  style: TextStyle(fontSize: 24, color: Colors.red),
+  maxLines: 1, overflow: TextOverflow.ellipsis)</code></pre></div></div>
+<div class="w"><div class="n"><h3>Icon</h3><small>an icon font glyph</small></div><div><p>Built-in icons live under <code>Icons.</code> (<code>play_arrow</code>, <code>pause</code>, <code>skip_next</code>, <code>music_note</code>).</p><pre><code>Icon(Icons.play_arrow, size: 32)</code></pre></div></div>
+<div class="w"><div class="n"><h3>Image</h3><small>&lt;img&gt;</small></div><div><p>Three common sources: a bundled file, a file on the phone, or raw bytes in memory (like album art inside an MP3).</p><pre><code>Image.asset('assets/cover.png')
+Image.file(File(path))
+Image.memory(bytes)</code></pre></div></div>
+
+<h2 id="touch">Buttons, lists and input</h2>
+<div class="w"><div class="n"><h3>Buttons</h3><small>&lt;button&gt;</small></div><div><p><code>onPressed</code> gets the function’s name <span class="hl">without brackets</span>. <code>onPressed: null</code> greys the button out.</p><pre><code>ElevatedButton(onPressed: pick, child: Text('Pick'))
+TextButton(onPressed: pick, child: Text('Cancel'))
+IconButton(onPressed: pick, icon: Icon(Icons.add))
+FloatingActionButton(onPressed: pick, child: Icon(Icons.add))</code></pre></div></div>
+<div class="w"><div class="n"><h3>InkWell</h3><small>onclick on any element</small></div><div><p>Makes anything tappable, with a ripple. <code>GestureDetector</code> does the same without the ripple.</p><pre><code>InkWell(onTap: pick, child: Text('Tap me'))</code></pre></div></div>
+<div class="w"><div class="n"><h3>ListView.builder</h3><small>a scrolling &lt;ul&gt; that builds rows on demand</small></div><div><p>For long lists, like all your songs. <code>itemBuilder</code> is called once per visible row.</p><pre><code>ListView.builder(
+  itemCount: songs.length,
+  itemBuilder: (context, i) =&gt; Text(songs[i]),
+)</code></pre></div></div>
+<div class="w"><div class="n"><h3>ListTile and Card</h3><small>an &lt;li&gt; row, and a raised panel</small></div><div><p>A ready-made row with an icon, two lines of text and a trailing button. <code>Card</code> wraps it in a raised panel.</p><pre><code>Card(child: ListTile(
+  leading: Icon(Icons.music_note),
+  title: Text('Song name'),
+  subtitle: Text('Artist'),
+  onTap: () {},
+))</code></pre></div></div>
+<div class="w"><div class="n"><h3>SingleChildScrollView</h3><small>overflow-y: auto</small></div><div><p>Makes a Column scroll when it’s taller than the screen.</p><pre><code>SingleChildScrollView(child: Column(children: [ ... ]))</code></pre></div></div>
+<div class="w"><div class="n"><h3>Slider</h3><small>&lt;input type="range"&gt;</small></div><div><p>Your future progress bar. The value must stay between <code>min</code> and <code>max</code>.</p><pre><code>Slider(value: pos, min: 0, max: 100,
+  onChanged: (v) { setState(() { pos = v; }); })</code></pre></div></div>
+<div class="w"><div class="n"><h3>TextField</h3><small>&lt;input type="text"&gt;</small></div><div><p>A text box. A controller lets you read what was typed.</p><pre><code>TextField(
+  controller: nameController,
+  decoration: InputDecoration(labelText: 'Playlist name'),
+)</code></pre></div></div>
+<div class="w"><div class="n"><h3>Another screen</h3><small>like following a link</small></div><div><p>A screen is just a widget that returns a Scaffold. Screens stack: <code>push</code> opens one on top, <code>pop</code> goes back.</p><pre><code>Navigator.push(context,
+  MaterialPageRoute(builder: (context) =&gt; PlayerScreen()));
+Navigator.pop(context);</code></pre></div></div>
+
+<h2 id="values">Values are not widgets</h2>
+<p>Some capitalised things with brackets never appear on screen. They only describe something, and you hand them to a setting.</p>
+<table>
+<tr><td><code>EdgeInsets.all(16)</code></td><td>an amount of spacing</td></tr>
+<tr><td><code>Colors.teal</code></td><td>a colour</td></tr>
+<tr><td><code>TextStyle(...)</code></td><td>font size, weight and colour</td></tr>
+<tr><td><code>BorderRadius.circular(12)</code></td><td>how round the corners are</td></tr>
+<tr><td><code>MainAxisAlignment.center</code></td><td>where a Row or Column puts its children</td></tr>
+</table>
+<p>The test: <em>does it get drawn on the screen, or arrange things that are?</em> If yes, it’s a widget.</p>
+
+<h2 id="mistakes">Mistakes that catch everyone</h2>
+<ul class="bad">
+<li><code>onPressed: doThing()</code> runs the function while the screen is being built. Write <code>onPressed: doThing</code>.</li>
+<li><code>Positioned</code> only works inside a <code>Stack</code>. <code>Expanded</code> only works inside a <code>Row</code> or <code>Column</code>.</li>
+<li>A <code>ListView</code> directly inside a <code>Column</code> gives an “unbounded height” error. Wrap the ListView in <code>Expanded</code>.</li>
+<li><code>Container</code> with both <code>color:</code> and <code>decoration:</code> crashes. Put the colour inside <code>BoxDecoration</code>.</li>
+<li>Yellow and black stripes mean the content is too big for its space. Use <code>Expanded</code> in a Row, or <code>SingleChildScrollView</code> for a whole page.</li>
+<li>The data changed but the screen didn’t? You forgot <code>setState</code>.</li>
+<li>Red “not a constant expression”? Remove <code>const</code> from the widget that shows changing data, and from the widgets around it.</li>
+</ul>
+</main>
+</body>
+</html>
